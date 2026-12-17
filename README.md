@@ -1,22 +1,28 @@
 <div align="center">
 <h1>REALM: A Coarse-to-Fine Generative Framework<br>for Embodied Reactive Listening</h1>
-<p><strong>Peizhen Li</strong> &emsp; <strong>Longbing Cao</strong> &emsp; <strong>Yang Zhang</strong><br><strong>ICLR 2027</strong></p>
+<p align="center">
+  Peizhen Li &emsp; Longbing Cao &emsp; Yang Zhang
+</p>
+
+<p align="center">
+  <strong>Accepted at ICLR 2027</strong>
+</p>
 <p>
-<a href="https://iclr.cc/Conferences/2027"><img alt="ICLR 2027 Accepted" src="https://img.shields.io/badge/ICLR_2027-Accepted-087E9A?style=flat-square&amp;labelColor=263442"></a>
-<a href="https://arxiv.org/abs/2609.33095"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2609.33095-42677D?style=flat-square&amp;labelColor=263442"></a>
-<a href="https://lipzh5.github.io/REALM/"><img alt="Project Page" src="https://img.shields.io/badge/Project-Page-087E9A?style=flat-square&amp;labelColor=263442"></a>
-<a href="https://www.youtube.com/watch?v=Tf5mpd5S8VQ"><img alt="Video Demo" src="https://img.shields.io/badge/Video-Demo-087E9A?style=flat-square&amp;labelColor=263442"></a>
-<a href="#-citation"><img alt="BibTeX" src="https://img.shields.io/badge/Cite-BibTeX-42677D?style=flat-square&amp;labelColor=263442"></a>
+  <a href="https://iclr.cc/Conferences/2027"><img alt="ICLR 2027 Accepted" src="https://img.shields.io/badge/ICLR_2027-Accepted-purple.svg"></a>
+  <a href="https://arxiv.org/abs/2609.33095"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2609.33095-b31b1b.svg"></a>
+  <a href="https://lipzh5.github.io/REALM/"><img alt="Project Page" src="https://img.shields.io/badge/Project-Page-green.svg"></a>
+  <a href="https://www.youtube.com/watch?v=Tf5mpd5S8VQ"><img alt="Video Demo" src="https://img.shields.io/badge/Video-Demo-1f425f.svg"></a>
+  <a href="#-citation"><img alt="BibTeX" src="https://img.shields.io/badge/Cite-BibTeX-1f425f.svg"></a>
 </p>
 <p><strong>From speaker audio to embodied reactive listening.</strong><br>REALM generates natural listener facial expressions and head movements, bringing audio-driven listening behaviors to the physical <strong>Ameca humanoid robot</strong>.</p>
 </div>
 
 <div align="center">
-  <video src="https://raw.githubusercontent.com/lipzh5/REALM/main/docs/static/videos/realm_demo_with_audio.mp4" width="640" controls preload="metadata"></video>
-  <p><strong>REALM on Ameca | Embodied Reactive Listening</strong><br><sub>Physical robot demonstration driven by speaker audio (offline-generated motion).</sub><br><a href="https://github.com/lipzh5/REALM/blob/main/docs/static/videos/realm_demo_with_audio.mp4">Watch on GitHub</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/watch?v=Tf5mpd5S8VQ">Watch on YouTube</a></p>
+  <a href="https://www.youtube.com/watch?v=Tf5mpd5S8VQ">
+    <img src="./docs/static/images/realm-cover.png" width="80%" alt="REALM on Ameca | Embodied Reactive Listening">
+  </a>
+  <p><strong>REALM on Ameca | Embodied Reactive Listening</strong><br><sub>Audio-driven reactive listening demonstrated on the physical Ameca humanoid robot using offline-generated motion.</sub><br><a href="https://www.youtube.com/watch?v=Tf5mpd5S8VQ">▶ Watch Full Demo on YouTube</a></p>
 </div>
-
-<!-- If GitHub does not render the raw MP4 inline, replace the video src with a GitHub user-attachments/assets URL. The viewing links above remain available. -->
 
 ---
 
@@ -78,6 +84,9 @@ python inference.py \
   --gpu_id 0
 ```
 
+The inference script saves predicted and reference motion arrays and optionally gate activations (`--save_gate`). The robot video demonstrations are based on **offline-generated trajectories**, not live real-time interaction.
+
+> **Checkpoint availability:** Pretrained weights are not currently linked in the public repository. This section will be updated when a downloadable checkpoint is available.
 
 ## 🏋️ Training
 
@@ -108,10 +117,11 @@ Questions, bug reports, and suggestions are welcome through [GitHub Issues](http
 If you find **REALM** useful for your research, please consider ⭐ starring this repository and citing our paper:
 
 ```bibtex
-@article{li2026realm,
-  title={REALM: A Coarse-to-Fine Generative Framework for Embodied Reactive Listening},
-  author={Li, Peizhen and Cao, Longbing and Zhang, Yang},
-  journal={arXiv preprint arXiv:2609.33095},
-  year={2026}
+@inproceedings{li2027realm,
+  title     = {REALM: A Coarse-to-Fine Generative Framework for Embodied Reactive Listening},
+  author    = {Li, Peizhen and Cao, Longbing and Zhang, Yang},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2609.33095}
 }
 ```
