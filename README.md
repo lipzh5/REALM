@@ -1,70 +1,117 @@
-# REALM: A Coarse-to-Fine Generative Framework for Embodied Reactive Listening
-
-[![Status](https://img.shields.io/badge/Status-Under_Review-yellow.svg)]()
-[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
-[![Framework](https://img.shields.io/badge/PyTorch-2.0+-EE4C2C.svg)](https://pytorch.org/)
+<div align="center">
+<h1>REALM: A Coarse-to-Fine Generative Framework<br>for Embodied Reactive Listening</h1>
+<p><strong>Peizhen Li</strong> &emsp; <strong>Longbing Cao</strong> &emsp; <strong>Yang Zhang</strong><br><strong>ICLR 2027</strong></p>
+<p>
+<a href="https://iclr.cc/Conferences/2027"><img alt="ICLR 2027 Accepted" src="https://img.shields.io/badge/ICLR_2027-Accepted-087E9A?style=flat-square&amp;labelColor=263442"></a>
+<a href="https://arxiv.org/abs/2609.33095"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2609.33095-42677D?style=flat-square&amp;labelColor=263442"></a>
+<a href="https://lipzh5.github.io/REALM/"><img alt="Project Page" src="https://img.shields.io/badge/Project-Page-087E9A?style=flat-square&amp;labelColor=263442"></a>
+<a href="https://www.youtube.com/watch?v=Tf5mpd5S8VQ"><img alt="Video Demo" src="https://img.shields.io/badge/Video-Demo-087E9A?style=flat-square&amp;labelColor=263442"></a>
+<a href="#-citation"><img alt="BibTeX" src="https://img.shields.io/badge/Cite-BibTeX-42677D?style=flat-square&amp;labelColor=263442"></a>
+</p>
+<p><strong>From speaker audio to embodied reactive listening.</strong><br>REALM generates natural listener facial expressions and head movements, bringing audio-driven listening behaviors to the physical <strong>Ameca humanoid robot</strong>.</p>
+</div>
 
 <div align="center">
-  <video src="./docs/static/videos/realm_demo_with_audio.mp4" width="60%" controls></video>
+  <video src="https://raw.githubusercontent.com/lipzh5/REALM/main/docs/static/videos/realm_demo_with_audio.mp4" width="640" controls preload="metadata"></video>
+  <p><strong>REALM on Ameca | Embodied Reactive Listening</strong><br><sub>Physical robot demonstration driven by speaker audio (offline-generated motion). Sound on.</sub><br><a href="https://github.com/lipzh5/REALM/blob/main/docs/static/videos/realm_demo_with_audio.mp4">Watch on GitHub</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/watch?v=Tf5mpd5S8VQ">Watch on YouTube</a></p>
 </div>
-<br>
 
-This is the official PyTorch implementation for **REALM** (Reactive Embodied Audio-driven Listening Model). 
-
-## 📖 Overview
-**REALM** (**R**eactive **E**mbodied **A**udio-driven **L**istening **M**odel) is a coarse-to-fine framework for synthesizing responsive listener facial motion conditioned on speaker audio and listener motion history. Addressing the twin challenges of interaction timing and local facial variation, REALM pairs a delay-centered attention prior with adaptive history–audio gating, and augments a stable base motion trajectory with audio-conditioned stochastic expression residuals. We evaluate REALM across conversational benchmarks (ViCo, L2L) and validate its real-world physical viability via deployment on the **Ameca humanoid robot** alongside a double-blind user study.
-
-### ✨ Core Contributions
-* **Delay-Aware Reactive Fusion:** Introduces a shifted ALiBi attention prior centered on a nominal response lag ($\tau$) combined with learned adaptive gating ($g_t$). This softly biases cross-attention toward preceding speaker cues while dynamically balancing speaker evidence against listener motion history to maintain behavioral continuity.
-* **Expression-Specific Stochastic Refinement:** Employs a coarse-to-fine architecture where a coarse decoder predicts base expression and head-pose trajectories, while a subsequent refinement module injects audio-conditioned stochastic residuals strictly into the non-rigid expression subspace ($\hat{\mathbf{r}}_t = \tilde{\mathbf{r}}_t$). This alleviates deterministic over-smoothing and recovers lifelike micro-dynamics (e.g., blinks and smiles) without destabilizing rigid head pose.
-* **Physical Grounding & Embodiment Pipeline:** Implements a deterministic inverse kinematic mapping ($\mathbf{q}_t = \Phi^{-1}(\cdot)$) with relative motion calibration ($\hat{\mathbf{q}}_t = \mathbf{q}_0 + \Delta\mathbf{q}_t$) anchored to the robot's mechanical neutral state, ensuring hardware-safe actuation on physical humanoid hardware.
+<!-- If GitHub does not render the raw MP4 inline, replace the video src with a GitHub user-attachments/assets URL. The viewing links above remain available. -->
 
 ---
 
-## ⚙️ Installation
+## 📰 News
 
-1. **Get the code:**
+- **Dec 2026:** 🎉 **REALM is accepted at ICLR 2027!**
+- **Sep 2026:** Our [paper](https://arxiv.org/abs/2609.33095) is available on arXiv.
 
-    Since this repository is anonymized for double-blind review, `git clone` is disabled. Please click the **ZIP** button at the top of this page to download the source code as a `.zip` file, and extract it to your local machine.
+## 📖 Overview
 
-    ```Bash
-    cd REALM-main  # Or the name of the extracted directory
-    ```
+Generating natural listener behavior requires both **timely reactions to speaker cues** and **continuous, expressive facial motion**. REALM addresses these challenges using a two-stage generative framework:
 
-2. Create and activate the conda environment directly from the provided configuration file:
+1. **Reactive coarse motion generation:** A delay-centered attention prior and an adaptive gate combine speaker audio with listener motion history to predict a coherent expression and head-pose trajectory.
+2. **Stochastic expression refinement:** Audio-conditioned stochastic residuals introduce local facial variation, including blinks and smiles, while leaving the coarse head-pose parameters unchanged.
+3. **Physical robotic embodiment:** Generated motion is mapped to the **Ameca humanoid robot** through robot-specific motion retargeting and neutral-pose calibration. Our physical robot demonstrations and perceptual user study assess the resulting behavior.
 
-    ```Bash
-    conda create -n realm python=3.10
-    conda activate realm
-    pip install -r requirements.txt
-    ```
+We evaluate REALM on the **ViCo** and **L2L** conversational benchmarks, alongside ablations of temporal alignment, gated fusion, and stochastic refinement.
+
+### ✨ Key Features
+
+- **Delay-aware reactive fusion:** A shifted ALiBi attention prior softly favors preceding speaker cues, while adaptive gating balances responsiveness with listener motion continuity.
+- **Coarse-to-fine generative modeling:** A coarse decoder predicts expression and pose; a separate stochastic refinement module improves short-lived facial dynamics without directly perturbing the coarse pose.
+- **Embodied listening:** An Ameca retargeting pipeline demonstrates how generated listening behaviors transfer from motion representations to a physical humanoid face.
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/lipzh5/REALM.git
+cd REALM
+```
+
+### 2. Set up the environment
+
+```bash
+conda create -n realm python=3.10 -y
+conda activate realm
+pip install -r requirements.txt
+```
+
+The provided `requirements.txt` targets **PyTorch 2.4.0 with CUDA 12.1**. Adjust the PyTorch installation as needed for your machine and CUDA environment.
 
 ## 🗄️ Data Preparation
-Please refer to the data preparation process outlined in the [ViCo Challenge Baseline repository](https://github.com/dc3ea9f/vico_challenge_baseline).
+
+For the ViCo dataset and preprocessing conventions, refer to the [ViCo Challenge Baseline](https://github.com/dc3ea9f/vico_challenge_baseline).
+
+Update the dataset path in [`config/realm.yaml`](config/realm.yaml), especially `data.data_root`, to point to your local prepared data. The ViCo configuration uses 70-dimensional listener motion (64 expression parameters and 6 head-pose parameters).
+
+## 🚀 Inference
+
+The repository provides [`inference.py`](inference.py) as its ViCo test-set inference entry point. Given a compatible trained checkpoint and prepared ViCo data, its command-line interface is:
+
+```bash
+python inference.py \
+  --config config/realm.yaml \
+  --checkpoint /path/to/realm_checkpoint.pt \
+  --output_dir results/vico_outputs \
+  --gpu_id 0
+```
 
 
+## 🏋️ Training
 
-## 🚀 Quick Start (Inference)
-Note on Double-Blind Compliance: Pre-trained model weights are temporarily withheld to maintain author anonymity during the review process. Full checkpoints and pre-trained models will be released upon paper acceptance.
+REALM uses a two-stage training procedure: coarse motion learning followed by expression-specific stochastic refinement. The repository includes the [`train.py`](train.py) entry point, whose command-line interface is:
 
-To generate listener motions using the framework (once weights are available or after training):
+```bash
+python train.py \
+  --config config/realm.yaml \
+  --stage both \
+  --trial realm \
+  --gpu_id 0
+```
 
-1. Place the pre-trained REALM checkpoints in the checkpoints/ directory.
+Please review the dataset configuration and required local dependencies before running training or inference. The repository is being updated with additional reproducibility details.
 
-2. Run the inference script on the ViCo test/ood set:
+## 🤖 Real-world Embodied Demonstration
 
+REALM-generated listener motions are retargeted to an **Ameca humanoid robot**, with relative neutral-pose calibration and motion smoothing. The demonstrations show **recorded physical robot movements** produced from precomputed trajectories.
 
-    ```Bash
-    python inference_vico.py \
-        --config configs/realm.yaml \
-        --checkpoint checkpoints/realm_best_refine.pt \
-        --output_dir results/vico_outputs/
-    ```
+**[Watch the Ameca / REALM demonstration](https://www.youtube.com/watch?v=Tf5mpd5S8VQ)**
 
+## 🤝 Contributing
 
-## 🏋️‍♂️ Training
-To train the REALM framework from scratch on your prepared dataset, run:
+Questions, bug reports, and suggestions are welcome through [GitHub Issues](https://github.com/lipzh5/REALM/issues). Contributions can be proposed through pull requests.
 
-```Bash
-python train.py --config configs/realm.yaml
+## 💖 Citation
+
+If you find **REALM** useful for your research, please consider ⭐ starring this repository and citing our paper:
+
+```bibtex
+@article{li2026realm,
+  title={REALM: A Coarse-to-Fine Generative Framework for Embodied Reactive Listening},
+  author={Li, Peizhen and Cao, Longbing and Zhang, Yang},
+  journal={arXiv preprint arXiv:2609.33095},
+  year={2026}
+}
 ```
