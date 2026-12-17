@@ -84,9 +84,6 @@ python inference.py \
   --gpu_id 0
 ```
 
-The inference script saves predicted and reference motion arrays and optionally gate activations (`--save_gate`). The robot video demonstrations are based on **offline-generated trajectories**, not live real-time interaction.
-
-> **Checkpoint availability:** Pretrained weights are not currently linked in the public repository. This section will be updated when a downloadable checkpoint is available.
 
 ## 🏋️ Training
 
@@ -117,11 +114,10 @@ Questions, bug reports, and suggestions are welcome through [GitHub Issues](http
 If you find **REALM** useful for your research, please consider ⭐ starring this repository and citing our paper:
 
 ```bibtex
-@inproceedings{li2027realm,
-  title     = {REALM: A Coarse-to-Fine Generative Framework for Embodied Reactive Listening},
-  author    = {Li, Peizhen and Cao, Longbing and Zhang, Yang},
-  booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2027},
-  url       = {https://arxiv.org/abs/2609.33095}
+@article{li2026realm,
+  title={REALM: A Coarse-to-Fine Generative Framework for Embodied Reactive Listening},
+  author={Li, Peizhen and Cao, Longbing and Zhang, Yang},
+  journal={arXiv preprint arXiv:2609.33095},
+  year={2026}
 }
 ```
