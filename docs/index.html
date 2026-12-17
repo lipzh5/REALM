@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REALM: A Coarse-to-Fine Generative Framework for Embodied Reactive Listening</title>
+  <meta name="description" content="REALM generates responsive listener facial motion from speaker audio and listener motion history, with physical embodiment on the Ameca humanoid robot. Accepted at ICLR 2027.">
+  <meta name="keywords" content="REALM, embodied AI, reactive listening, facial motion generation, humanoid robot, Ameca, ICLR 2027">
+  <link rel="canonical" href="https://lipzh5.github.io/REALM/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="REALM | Embodied Reactive Listening">
+  <meta property="og:description" content="From speaker audio to embodied reactive listening on a physical humanoid robot. ICLR 2027.">
+  <meta property="og:url" content="https://lipzh5.github.io/REALM/">
+  <meta property="og:image" content="https://lipzh5.github.io/REALM/static/images/realm-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="REALM | ICLR 2027">
+  <meta name="twitter:description" content="A coarse-to-fine generative framework for embodied reactive listening.">
+  <meta name="twitter:image" content="https://lipzh5.github.io/REALM/static/images/realm-cover.png">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #24272d;
+      --muted: #626974;
+      --line: #dfe3e8;
+      --blue: #205c99;
+      --purple: #78258c;
+      --surface: #f6f7f9;
+      --width: 1000px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid #4d8ad2; outline-offset: 4px; }
+    .container { width: min(var(--width), calc(100% - 48px)); margin: auto; }
+    .hero { text-align: center; padding: 42px 0 20px; }
+    h1 { margin: 0 auto 20px; font-size: clamp(24px, 3.7vw, 42px); line-height: 1.22; letter-spacing: -.8px; font-weight: 600; max-width: 1060px; text-wrap: balance; }
+    .title-line { display: block; white-space: nowrap; }
+    .title-term { white-space: nowrap; }
+    .author-role { font-size: .68em; color: var(--muted); vertical-align: super; margin-left: 2px; }
+    .author-roles { margin: -3px 0 12px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .authors { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: center; font-size: 19px; margin: 0 0 9px; }
+    .venue { font-size: 20px; font-weight: 700; color: var(--purple); margin: 0 0 18px; }
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; }
+    .pill { display: inline-flex; align-items: center; gap: 7px; min-height: 39px; padding: 7px 16px; border-radius: 24px; background: #292d33; color: white; font-size: 14px; font-weight: 600; line-height: 1.4; }
+    .pill:hover { background: #424a54; text-decoration: none; }
+    .pill svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
+    .pill.arxiv { background: #a72526; }
+    .pill.arxiv:hover { background: #861e21; }
+    .demo { text-align: center; padding: 5px 0 28px; }
+    .tagline { margin: 0 auto 5px; font-weight: 700; font-size: 19px; }
+    .intro { margin: 0 auto 19px; max-width: 860px; color: #484e57; line-height: 1.6; }
+    .video-wrap { width: min(100%, 900px); margin: 0 auto; }
+    video { display: block; width: 100%; height: auto; background: #17191d; border-radius: 8px; }
+    .demo-caption { font-size: 15px; margin: 12px auto 0; max-width: 900px; line-height: 1.55; }
+    .demo-caption strong { display: block; font-size: 16px; color: var(--ink); }
+    .demo-caption span { color: var(--muted); }
+    .demo-caption a { display: inline-block; margin-top: 4px; font-weight: 600; }
+    section.content-section { padding: 32px 0; }
+    .abstract { background: var(--surface); border-block: 1px solid #edf0f3; }
+    h2 { font-size: clamp(24px, 3vw, 30px); line-height: 1.25; font-weight: 700; margin: 0 0 18px; letter-spacing: -.35px; }
+    .abstract h2 { text-align: center; }
+    .abstract p { max-width: 860px; margin: 0 auto; text-align: justify; }
+    .section-intro { margin: -4px 0 18px; color: #4b525c; }
+    figure { margin: 0; }
+    .paper-figure img { display: block; width: 100%; height: auto; margin: 0 auto; }
+    .paper-figure a { display: block; }
+    figcaption { font-size: 15px; color: #505762; line-height: 1.6; margin: 13px 0 0; }
+    figcaption strong { color: var(--ink); }
+    .content-section + .content-section:not(.abstract) { border-top: 1px solid var(--line); }
+    .method-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px; margin-top: 22px; }
+    .method-summary article { border-top: 2px solid #a9bdd1; padding-top: 11px; }
+    h3 { font-size: 17px; line-height: 1.35; margin: 0 0 6px; }
+    .method-summary p { color: #505762; font-size: 15px; margin: 0; line-height: 1.55; }
+    .citation-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .citation-heading h2 { margin: 0; }
+    .copy { font: inherit; font-size: 13px; font-weight: 600; background: white; color: var(--ink); border: 1px solid #cdd3dc; border-radius: 6px; cursor: pointer; padding: 5px 13px; }
+    .copy:hover { background: #f1f4f7; }
+    pre { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 18px 20px; overflow-x: auto; font: 13px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .citation-note { font-size: 15px; margin: 0 0 12px; }
+    .copy-status { color: var(--muted); font-size: 13px; min-height: 1.4em; margin-top: 3px; }
+    footer { border-top: 1px solid var(--line); text-align: center; padding: 21px 0 27px; color: var(--muted); font-size: 13px; }
+    footer p { margin: 0; }
+    @media(max-width: 620px) {
+      .container { width: calc(100% - 32px); }
+      .hero { padding-top: 27px; }
+      h1 { font-size: clamp(25px, 5.2vw, 34px); letter-spacing: -.35px; margin-bottom: 17px; }
+      .title-line { display: block; white-space: normal; }
+      .authors { font-size: 17px; column-gap: 15px; }
+      .venue { font-size: 18px; margin-bottom: 14px; }
+      .pill { font-size: 13px; min-height: 36px; padding: 7px 12px; }
+      .intro { font-size: 16px; }
+      .abstract p { text-align: left; }
+      section.content-section { padding: 25px 0; }
+      .method-summary { grid-template-columns: 1fr; gap: 15px; }
+    }
+    @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1><span class="title-line">REALM: A <span class="title-term">Coarse-to-Fine</span> Generative Framework</span>
+        <span class="title-line">for Embodied Reactive Listening</span></h1>
+      <p class="authors">
+        <span><a href="https://lipzh5.github.io/">Peizhen Li</a><sup class="author-role" aria-label="Project lead">†</sup></span>
+        <span><a href="https://datasciences.org/">Longbing Cao</a><sup class="author-role" aria-label="Advisor">‡</sup></span>
+        <span><a href="https://sites.google.com/view/yangzhang10/home">Yang Zhang</a></span>
+      </p>
+      <p class="author-roles">† Project lead &emsp; ‡ Advisor</p>
+      <p class="venue">Accepted at ICLR 2027</p>
+      <nav class="links" aria-label="Research resources">
+        <a class="pill" href="https://arxiv.org/pdf/2609.33095" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v14H4V2h2zm7 2H6v16h12V9h-5V4zm2 1.4V7h1.6L15 5.4z"/></svg>Paper</a>
+        <a class="pill arxiv" href="https://arxiv.org/abs/2609.33095" target="_blank" rel="noopener noreferrer">arXiv</a>
+        <a class="pill" href="https://github.com/lipzh5/REALM" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.25.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0C17 5.08 17.94 5.38 17.94 5.38c.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v3.11c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75z"/></svg>Code</a>
+        <a class="pill" href="https://www.youtube.com/watch?v=Tf5mpd5S8VQ" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8L7 4z"/></svg>Video</a>
+        <a class="pill" href="#citation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H4v8h4c0 2-1 3-3 4v2c4-1 5-4 5-7V5zm10 0h-6v8h4c0 2-1 3-3 4v2c4-1 5-4 5-7V5z"/></svg>BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="demo" aria-label="Ameca robot demonstration">
+      <div class="container">
+        <p class="tagline">From speaker audio to embodied reactive listening.</p>
+        <p class="intro">REALM generates responsive facial expressions and head movements for the physical <strong>Ameca humanoid robot</strong>.</p>
+        <figure class="video-wrap">
+          <video controls playsinline preload="metadata" poster="static/images/realm-cover.png" aria-label="REALM on Ameca demonstration with audio">
+            <source src="static/videos/realm_demo_with_audio.mp4" type="video/mp4">
+            Your browser does not support HTML5 video. <a href="https://www.youtube.com/watch?v=Tf5mpd5S8VQ">Watch the demo on YouTube.</a>
+          </video>
+          <figcaption class="demo-caption">
+            <strong>REALM on Ameca | Embodied Reactive Listening</strong>
+            <span>Audio-driven reactive listening on a physical humanoid robot, using offline-generated motion. Enable sound to hear the speaker audio.</span><br>
+            <a href="https://www.youtube.com/watch?v=Tf5mpd5S8VQ" target="_blank" rel="noopener noreferrer">Watch full demo on YouTube ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content-section abstract" id="abstract">
+      <div class="container">
+        <h2>Abstract</h2>
+        <p>Generating responsive listener facial motion is an important task for embodied conversational AI. Two modeling challenges are central: accounting for the timing of speaker cues while maintaining continuity with the listener’s ongoing motion, and capturing locally variable facial events alongside the overall motion trajectory. Listener responses may follow preceding cues with a temporal lag, while brief expressions and blinks introduce variation that is difficult to predict deterministically. These challenges motivate a framework that combines history-aware temporal alignment with stochastic expression refinement. We propose <strong>REALM (Reactive Embodied Audio-driven Listening Model)</strong>, a coarse-to-fine framework for audio-driven reactive listening. A Reactive Gated Speaker–Listener Fusion module combines listener motion history with speaker audio through a delay-centered attention prior and adaptive gating. A coarse decoder predicts a base motion trajectory, which is augmented by audio-conditioned stochastic residuals in the expression subspace while retaining the coarse pose parameters. Evaluations on ViCo and L2L show improvements over the evaluated baselines across multiple motion-quality metrics. Additional analyses examine delay sensitivity, gate behavior, and blink dynamics. Finally, deployment on an Ameca humanoid robot and a perceptual user study demonstrate the applicability of the generated behavior to physical embodiment.</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="motivation">
+      <div class="container">
+        <h2>Motivation</h2>
+        <p class="section-intro">Reactive listening requires timely responses to conversational cues, continuity with ongoing listener motion, and locally variable facial dynamics.</p>
+        <figure class="paper-figure">
+          <a href="static/images/motivation_issues.png" target="_blank" rel="noopener"><img src="static/images/motivation_issues.png" alt="Three challenges in dyadic reactive listening: response timing, behavioral continuity and motion dynamics" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Motivation for responsive listener motion generation.</strong> (a) Response timing: listener reactions may follow preceding speaker cues with a temporal lag. (b) Behavioral continuity: speaker activity and listener motion need not vary proportionally, motivating adaptive conditioning on speaker cues and listener history. (c) Motion dynamics: brief, locally variable facial events coexist with the overall motion trajectory, motivating expression-specific refinement.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content-section" id="framework">
+      <div class="container">
+        <h2>The REALM Framework</h2>
+        <figure class="paper-figure">
+          <a href="static/images/system_overview.png" target="_blank" rel="noopener"><img src="static/images/system_overview.png" alt="REALM architecture: delay-aware reactive fusion, coarse listener motion generation, stochastic expression refinement and robot retargeting" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Overview of REALM.</strong> Speaker audio and listener motion history are integrated through delay-aware reactive fusion. A coarse decoder predicts a base listener trajectory, subsequently augmented by audio-conditioned stochastic refinement restricted to the expression subspace. The generated motion is finally retargeted to a physical robot.</figcaption>
+        </figure>
+        <div class="method-summary">
+          <article>
+            <h3>Delay-Aware Reactive Fusion</h3>
+            <p>A shifted ALiBi attention prior favors preceding speaker cues, while an adaptive gate balances speaker evidence and listener history.</p>
+          </article>
+          <article>
+            <h3>Stochastic Expression Refinement</h3>
+            <p>Audio-conditioned stochastic residuals introduce local facial variation, including blinks and smiles, without directly perturbing the coarse head pose.</p>
+          </article>
+          <article>
+            <h3>Physical Embodiment</h3>
+            <p>Motion retargeting and relative neutral-pose calibration map the generated listener behavior to the Ameca humanoid robot.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="robot-results">
+      <div class="container">
+        <h2>Real-World Embodied Results</h2>
+        <p class="section-intro">Beyond the ViCo and L2L conversational benchmarks, we evaluate generated listening behaviors on the physical Ameca robot through qualitative comparisons and a perceptual user study.</p>
+        <figure class="paper-figure">
+          <a href="static/images/robot_results.png" target="_blank" rel="noopener"><img src="static/images/robot_results.png" alt="Qualitative comparison of reactive listener behavior on the physical Ameca robot, including human reference, ListenFormer and REALM" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Qualitative comparison on the physical Ameca robot.</strong> Representative ViCo test sequences compare REALM with human ground-truth motion and ListenFormer. The examples illustrate conversational expressions and natural blinks produced by the coarse-to-fine design. Robot recordings use precomputed motion trajectories under a shared embodiment pipeline.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content-section" id="citation">
+      <div class="container">
+        <div class="citation-heading"><h2>BibTeX</h2><button type="button" class="copy" id="copy-bibtex">Copy BibTeX</button></div>
+        <p class="citation-note">If you find REALM useful for your research, please consider citing our work.</p>
+        <pre><code id="bibtex">@article{li2026realm,
+  title={REALM: A Coarse-to-Fine Generative Framework for Embodied Reactive Listening},
+  author={Li, Peizhen and Cao, Longbing and Zhang, Yang},
+  journal={arXiv preprint arXiv:2609.33095},
+  year={2026}
+}</code></pre>
+        <div class="copy-status" id="copy-status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container"><p>REALM · ICLR 2027 &nbsp; | &nbsp; <a href="https://github.com/lipzh5/REALM">GitHub</a> &nbsp; · &nbsp; <a href="https://lipzh5.github.io/X2CNet/">X2C Project</a></p></div></footer>
+  <script>
+    const copyButton = document.getElementById('copy-bibtex');
+    const copyStatus = document.getElementById('copy-status');
+    copyButton.addEventListener('click', async () => {
+      const value = document.getElementById('bibtex').textContent;
+      try {
+        if (!navigator.clipboard) throw new Error('Clipboard API unavailable');
+        await navigator.clipboard.writeText(value);
+        copyStatus.textContent = 'BibTeX copied.';
+      } catch (err) {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById('bibtex'));
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copyStatus.textContent = 'BibTeX selected. Press Ctrl+C or Cmd+C to copy.';
+      }
+    });
+  </script>
+</body>
+</html>
