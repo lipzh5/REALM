@@ -13,7 +13,7 @@
 
 <div align="center">
   <video src="https://raw.githubusercontent.com/lipzh5/REALM/main/docs/static/videos/realm_demo_with_audio.mp4" width="640" controls preload="metadata"></video>
-  <p><strong>REALM on Ameca | Embodied Reactive Listening</strong><br><sub>Physical robot demonstration driven by speaker audio (offline-generated motion). Sound on.</sub><br><a href="https://github.com/lipzh5/REALM/blob/main/docs/static/videos/realm_demo_with_audio.mp4">Watch on GitHub</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/watch?v=Tf5mpd5S8VQ">Watch on YouTube</a></p>
+  <p><strong>REALM on Ameca | Embodied Reactive Listening</strong><br><sub>Physical robot demonstration driven by speaker audio (offline-generated motion).</sub><br><a href="https://github.com/lipzh5/REALM/blob/main/docs/static/videos/realm_demo_with_audio.mp4">Watch on GitHub</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/watch?v=Tf5mpd5S8VQ">Watch on YouTube</a></p>
 </div>
 
 <!-- If GitHub does not render the raw MP4 inline, replace the video src with a GitHub user-attachments/assets URL. The viewing links above remain available. -->
