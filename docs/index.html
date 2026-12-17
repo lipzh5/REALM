@@ -19,64 +19,106 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #24272d;
-      --muted: #626974;
-      --line: #dfe3e8;
-      --blue: #205c99;
-      --purple: #78258c;
-      --surface: #f6f7f9;
+      /* Refined slate-navy + warm amber-gold hero palette;
+         module tints kept from the paper's Fig. 2 blocks. */
+      --ink: #1a2233;
+      --muted: #556070;
+      --line: #e2e7ef;
+      --surface: #f6f8fb;
+      --navy: #1e293b;
+      --navy-hover: #30415d;
+      --link: #285980;
+      --link-hover: #1b4160;
+      --focus: #285980;
+      --accent: #94530b;
+      --accent-star: #d48918;
+      --accent-tint-top: #fef6d8;
+      --accent-tint-bottom: #fdecbc;
+      --accent-line: #e6c37a;
+      --fusion: #eda25a;
+      --refine: #dc98a1;
+      --embody: #8494a3;
       --width: 1000px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid #4d8ad2; outline-offset: 4px; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { color: var(--link-hover); text-decoration: underline; }
+    a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
     .container { width: min(var(--width), calc(100% - 48px)); margin: auto; }
     .hero { text-align: center; padding: 42px 0 20px; }
-    h1 { margin: 0 auto 20px; font-size: clamp(24px, 3.7vw, 42px); line-height: 1.22; letter-spacing: -.8px; font-weight: 600; max-width: 1060px; text-wrap: balance; }
+    h1 { margin: 0 auto 20px; font-size: clamp(24px, 3.7vw, 42px); line-height: 1.22; letter-spacing: -.8px; font-weight: 700; max-width: 1060px; text-wrap: balance; }
     .title-line { display: block; white-space: nowrap; }
     .title-term { white-space: nowrap; }
     .author-role { font-size: .68em; color: var(--muted); vertical-align: super; margin-left: 2px; }
-    .author-roles { margin: -3px 0 12px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .author-roles { margin: -3px 0 14px; font-size: 13px; color: var(--muted); line-height: 1.45; }
     .authors { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: center; font-size: 19px; margin: 0 0 9px; }
-    .venue { font-size: 20px; font-weight: 700; color: var(--purple); margin: 0 0 18px; }
-    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; }
-    .pill { display: inline-flex; align-items: center; gap: 7px; min-height: 39px; padding: 7px 16px; border-radius: 24px; background: #292d33; color: white; font-size: 14px; font-weight: 600; line-height: 1.4; }
-    .pill:hover { background: #424a54; text-decoration: none; }
+    .venue { margin: 2px 0 22px; }
+    .venue-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--accent-tint-top) 0%, var(--accent-tint-bottom) 100%);
+      border: 1px solid var(--accent-line);
+      color: var(--accent);
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: .1px;
+      box-shadow: 0 1px 2px rgba(148, 83, 11, 0.08);
+    }
+    .venue-badge svg { width: 15px; height: 15px; fill: var(--accent-star); flex: none; }
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 0; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 39px;
+      padding: 7px 17px;
+      border-radius: 24px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background-color .15s ease;
+    }
+    .pill:hover { background: var(--navy-hover); color: #fff; text-decoration: none; }
     .pill svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
-    .pill.arxiv { background: #a72526; }
-    .pill.arxiv:hover { background: #861e21; }
     .demo { text-align: center; padding: 5px 0 28px; }
     .tagline { margin: 0 auto 5px; font-weight: 700; font-size: 19px; }
-    .intro { margin: 0 auto 19px; max-width: 860px; color: #484e57; line-height: 1.6; }
+    .intro { margin: 0 auto 19px; max-width: 860px; color: var(--muted); line-height: 1.6; }
     .video-wrap { width: min(100%, 900px); margin: 0 auto; }
-    video { display: block; width: 100%; height: auto; background: #17191d; border-radius: 8px; }
+    video { display: block; width: 100%; height: auto; background: #101a30; border-radius: 8px; }
     .demo-caption { font-size: 15px; margin: 12px auto 0; max-width: 900px; line-height: 1.55; }
     .demo-caption strong { display: block; font-size: 16px; color: var(--ink); }
     .demo-caption span { color: var(--muted); }
     .demo-caption a { display: inline-block; margin-top: 4px; font-weight: 600; }
     section.content-section { padding: 32px 0; }
-    .abstract { background: var(--surface); border-block: 1px solid #edf0f3; }
+    .abstract { background: var(--surface); border-block: 1px solid var(--line); }
     h2 { font-size: clamp(24px, 3vw, 30px); line-height: 1.25; font-weight: 700; margin: 0 0 18px; letter-spacing: -.35px; }
     .abstract h2 { text-align: center; }
     .abstract p { max-width: 860px; margin: 0 auto; text-align: justify; }
-    .section-intro { margin: -4px 0 18px; color: #4b525c; }
+    .section-intro { margin: -4px 0 18px; color: var(--muted); }
     figure { margin: 0; }
     .paper-figure img { display: block; width: 100%; height: auto; margin: 0 auto; }
     .paper-figure a { display: block; }
-    figcaption { font-size: 15px; color: #505762; line-height: 1.6; margin: 13px 0 0; }
+    figcaption { font-size: 15px; color: var(--muted); line-height: 1.6; margin: 13px 0 0; }
     figcaption strong { color: var(--ink); }
     .content-section + .content-section:not(.abstract) { border-top: 1px solid var(--line); }
     .method-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px; margin-top: 22px; }
-    .method-summary article { border-top: 2px solid #a9bdd1; padding-top: 11px; }
+    .method-summary article { border-top: 3px solid var(--line); padding-top: 11px; }
+    .method-summary .m-fusion { border-top-color: var(--fusion); }
+    .method-summary .m-refine { border-top-color: var(--refine); }
+    .method-summary .m-embody { border-top-color: var(--embody); }
     h3 { font-size: 17px; line-height: 1.35; margin: 0 0 6px; }
-    .method-summary p { color: #505762; font-size: 15px; margin: 0; line-height: 1.55; }
+    .method-summary p { color: var(--muted); font-size: 15px; margin: 0; line-height: 1.55; }
     .citation-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
     .citation-heading h2 { margin: 0; }
-    .copy { font: inherit; font-size: 13px; font-weight: 600; background: white; color: var(--ink); border: 1px solid #cdd3dc; border-radius: 6px; cursor: pointer; padding: 5px 13px; }
-    .copy:hover { background: #f1f4f7; }
+    .copy { font: inherit; font-size: 13px; font-weight: 600; background: white; color: var(--navy); border: 1px solid #c8d0dd; border-radius: 6px; cursor: pointer; padding: 5px 13px; }
+    .copy:hover { background: var(--surface); }
     pre { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 18px 20px; overflow-x: auto; font: 13px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
     .citation-note { font-size: 15px; margin: 0 0 12px; }
     .copy-status { color: var(--muted); font-size: 13px; min-height: 1.4em; margin-top: 3px; }
@@ -88,7 +130,8 @@
       h1 { font-size: clamp(25px, 5.2vw, 34px); letter-spacing: -.35px; margin-bottom: 17px; }
       .title-line { display: block; white-space: normal; }
       .authors { font-size: 17px; column-gap: 15px; }
-      .venue { font-size: 18px; margin-bottom: 14px; }
+      .venue { margin-bottom: 16px; }
+      .venue-badge { font-size: 15px; }
       .pill { font-size: 13px; min-height: 36px; padding: 7px 12px; }
       .intro { font-size: 16px; }
       .abstract p { text-align: left; }
@@ -109,11 +152,16 @@
         <span><a href="https://sites.google.com/view/yangzhang10/home">Yang Zhang</a></span>
       </p>
       <p class="author-roles">† Project lead &emsp; ‡ Advisor</p>
-      <p class="venue">Accepted at ICLR 2027</p>
+      <p class="venue">
+        <span class="venue-badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+          Accepted at ICLR 2027
+        </span>
+      </p>
       <nav class="links" aria-label="Research resources">
         <a class="pill" href="https://arxiv.org/pdf/2609.33095" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v14H4V2h2zm7 2H6v16h12V9h-5V4zm2 1.4V7h1.6L15 5.4z"/></svg>Paper</a>
-        <a class="pill arxiv" href="https://arxiv.org/abs/2609.33095" target="_blank" rel="noopener noreferrer">arXiv</a>
+        <a class="pill" href="https://arxiv.org/abs/2609.33095" target="_blank" rel="noopener noreferrer">arXiv</a>
         <a class="pill" href="https://github.com/lipzh5/REALM" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.25.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0C17 5.08 17.94 5.38 17.94 5.38c.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v3.11c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75z"/></svg>Code</a>
         <a class="pill" href="https://www.youtube.com/watch?v=Tf5mpd5S8VQ" target="_blank" rel="noopener noreferrer">
@@ -135,7 +183,7 @@
           </video>
           <figcaption class="demo-caption">
             <strong>REALM on Ameca | Embodied Reactive Listening</strong>
-            <span>Audio-driven reactive listening on a physical humanoid robot, using offline-generated motion. Enable sound to hear the speaker audio.</span><br>
+            <span>Audio-driven reactive listening on a physical humanoid robot. Enable sound to hear the speaker audio.</span><br>
             <a href="https://www.youtube.com/watch?v=Tf5mpd5S8VQ" target="_blank" rel="noopener noreferrer">Watch full demo on YouTube ↗</a>
           </figcaption>
         </figure>
@@ -168,15 +216,15 @@
           <figcaption><strong>Overview of REALM.</strong> Speaker audio and listener motion history are integrated through delay-aware reactive fusion. A coarse decoder predicts a base listener trajectory, subsequently augmented by audio-conditioned stochastic refinement restricted to the expression subspace. The generated motion is finally retargeted to a physical robot.</figcaption>
         </figure>
         <div class="method-summary">
-          <article>
+          <article class="m-fusion">
             <h3>Delay-Aware Reactive Fusion</h3>
             <p>A shifted ALiBi attention prior favors preceding speaker cues, while an adaptive gate balances speaker evidence and listener history.</p>
           </article>
-          <article>
+          <article class="m-refine">
             <h3>Stochastic Expression Refinement</h3>
             <p>Audio-conditioned stochastic residuals introduce local facial variation, including blinks and smiles, without directly perturbing the coarse head pose.</p>
           </article>
-          <article>
+          <article class="m-embody">
             <h3>Physical Embodiment</h3>
             <p>Motion retargeting and relative neutral-pose calibration map the generated listener behavior to the Ameca humanoid robot.</p>
           </article>
